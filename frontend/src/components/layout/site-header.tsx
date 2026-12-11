@@ -20,34 +20,13 @@ export function SiteHeader() {
   const tBrand = useTranslations("brand");
   const { cartCount, favorites, isHydrated, setCartDrawerOpen } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [isScrolled, setIsScrolled] = React.useState(false);
-
-  const isHomePage = pathname === "/";
-  const isTransparent = isHomePage && !isScrolled;
-
-  React.useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 24);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
     <>
       <ScrollProgressBar />
 
-      {/* Single-Row Header — Transparent over Hero at top of Home, frosted on scroll */}
-      <header
-        className={cn(
-          "z-40 transition-all duration-300",
-          isHomePage ? "fixed top-0 inset-x-0" : "sticky top-0",
-          isTransparent
-            ? "border-b border-transparent bg-transparent shadow-none"
-            : "border-b border-border/80 bg-surface/92 backdrop-blur-lg shadow-sm"
-        )}
-      >
+      {/* Single-Row Sticky Header with Frosted Surface */}
+      <header className="sticky top-0 z-40 border-b border-border/80 bg-surface/95 backdrop-blur-lg shadow-xs">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 sm:h-20 items-center justify-between gap-3 lg:gap-6">
             {/* Mobile Menu + Official Logo */}

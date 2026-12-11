@@ -1,264 +1,417 @@
 "use client";
 
+import * as React from "react";
 import Image from "next/image";
+import { ArrowLeft, Banknote, LayoutGrid, Sparkles } from "lucide-react";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Banknote,
-  ChevronDown,
-  Sparkles,
-  Store,
-} from "lucide-react";
-import { motion } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
-import type { Locale } from "@/types";
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import { Link } from "@/i18n/navigation";
-import { UiBadge, uiButtonVariants } from "@/components/ui";
+import { uiButtonVariants } from "@/components/ui";
 import { smoothEase } from "@/components/shared/motion-primitives";
 import { cn } from "@/lib/utils/cn";
 
+interface GalleryCardItem {
+  image: string;
+  label: string;
+  href: string;
+  aspect: "tall" | "square" | "wide";
+}
+
+const COLUMN_1: GalleryCardItem[] = [
+  {
+    image: "/images/products/extra-virgin-olive-oil.jpg",
+    label: "زيت زيتون سيوة",
+    href: "/products/siwa-extra-virgin-olive-oil",
+    aspect: "tall",
+  },
+  {
+    image: "/images/branches/al-atara.jpg",
+    label: "توابل العطارة",
+    href: "/categories/spices-seasonings",
+    aspect: "square",
+  },
+  {
+    image: "/images/products/roasted-almonds-bowl.jpg",
+    label: "لوز محمص طازج",
+    href: "/products/roasted-california-almonds",
+    aspect: "square",
+  },
+  {
+    image: "/images/categories/rice-grains.jpg",
+    label: "الأرز والحبوب",
+    href: "/categories/rice-grains",
+    aspect: "tall",
+  },
+];
+
+const COLUMN_2: GalleryCardItem[] = [
+  {
+    image: "/images/hero/hero-main.jpg",
+    label: "خيرات سوق أبو بكر",
+    href: "/shop",
+    aspect: "tall",
+  },
+  {
+    image: "/images/products/clover-raw-honey-jar.jpg",
+    label: "عسل نحل طبيعي",
+    href: "/products/raw-egyptian-clover-honey",
+    aspect: "square",
+  },
+  {
+    image: "/images/products/premium-medjool-dates.jpg",
+    label: "تمر مجدول فاخر",
+    href: "/products/royal-medjool-dates-box",
+    aspect: "square",
+  },
+  {
+    image: "/images/products/natural-baladi-ghee.jpg",
+    label: "سمن بلدي أصلي",
+    href: "/products/natural-egyptian-baladi-ghee",
+    aspect: "tall",
+  },
+];
+
+const COLUMN_3: GalleryCardItem[] = [
+  {
+    image: "/images/promotions/spices-heritage-banner.jpg",
+    label: "بهارات مطحونة يومياً",
+    href: "/categories/spices-seasonings",
+    aspect: "square",
+  },
+  {
+    image: "/images/branches/al-souq.jpg",
+    label: "أساسيات المطبخ",
+    href: "/categories/oils-essentials",
+    aspect: "tall",
+  },
+  {
+    image: "/images/products/pistachios-roasted.jpg",
+    label: "فستق محمص فاخر",
+    href: "/products/roasted-premium-pistachios",
+    aspect: "square",
+  },
+  {
+    image: "/images/products/turkish-cardamom-coffee.jpg",
+    label: "بن محوّج بالحبهان",
+    href: "/products/cardamom-spiced-turkish-coffee",
+    aspect: "tall",
+  },
+];
+
+function MaskedWord({
+  children,
+  delay,
+  className,
+}: {
+  children: React.ReactNode;
+  delay: number;
+  className?: string;
+}) {
+  return (
+    <span className="inline-block overflow-hidden align-bottom pb-1">
+      <motion.span
+        initial={{ y: "115%", opacity: 0 }}
+        animate={{ y: "0%", opacity: 1 }}
+        transition={{ duration: 0.72, delay, ease: smoothEase }}
+        className={cn("inline-block", className)}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
+function KineticPhotoColumn({
+  items,
+  direction,
+  duration,
+  className,
+}: {
+  items: GalleryCardItem[];
+  direction: "up" | "down";
+  duration: number;
+  className?: string;
+}) {
+  const doubled = [...items, ...items];
+
+  return (
+    <div className={cn("flex flex-col overflow-hidden", className)}>
+      <motion.div
+        animate={{
+          y: direction === "up" ? ["0%", "-50%"] : ["-50%", "0%"],
+        }}
+        transition={{
+          duration,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+        className="flex flex-col gap-3.5 sm:gap-4 will-change-transform"
+      >
+        {doubled.map((item, idx) => (
+          <Link
+            key={`${item.label}-${idx}`}
+            href={item.href}
+            className={cn(
+              "group relative w-full shrink-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-border-default bg-surface shadow-md transition-shadow duration-300 hover:shadow-xl hover:border-brand-accent/60",
+              item.aspect === "tall"
+                ? "aspect-[3/4]"
+                : item.aspect === "wide"
+                ? "aspect-[4/3]"
+                : "aspect-square"
+            )}
+          >
+            <Image
+              src={item.image}
+              alt={item.label}
+              fill
+              sizes="(max-width: 1024px) 33vw, 18vw"
+              quality={90}
+              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-108"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
+            <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center justify-between gap-1">
+              <span className="truncate rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md transition-colors group-hover:bg-brand-accent">
+                {item.label}
+              </span>
+            </div>
+          </Link>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
 export function HeroSection() {
-  const locale = useLocale() as Locale;
-  const t = useTranslations("hero");
-  const tBranch = useTranslations("branches");
-  const ArrowIcon = locale === "ar" ? ArrowLeft : ArrowRight;
+  const sectionRef = React.useRef<HTMLElement>(null);
+
+  // Scroll-driven depth parallax
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const wallParallaxY = useTransform(scrollYProgress, [0, 1], [0, -55]);
+  const copyParallaxY = useTransform(scrollYProgress, [0, 1], [0, 30]);
+
+  // Cursor-driven 3D perspective tilt + ambient spotlight
+  const pointerX = useMotionValue(0.5);
+  const pointerY = useMotionValue(0.5);
+  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 24 });
+
+  const rotateY = useTransform(smoothX, [0, 1], [-6, 6]);
+  const rotateX = useTransform(smoothY, [0, 1], [5, -5]);
+
+  const spotX = useTransform(smoothX, (v) => `${v * 100}%`);
+  const spotY = useTransform(smoothY, (v) => `${v * 100}%`);
+  const spotlightBg = useMotionTemplate`radial-gradient(560px circle at ${spotX} ${spotY}, color-mix(in srgb, var(--brand-accent) 13%, transparent), color-mix(in srgb, var(--brand-primary) 9%, transparent) 45%, transparent 72%)`;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    pointerX.set((e.clientX - rect.left) / rect.width);
+    pointerY.set((e.clientY - rect.top) / rect.height);
+  };
+
+  const handleMouseLeave = () => {
+    pointerX.set(0.5);
+    pointerY.set(0.5);
+  };
 
   return (
     <section
-      style={{ minHeight: "100dvh" }}
-      className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden border-b border-border/70"
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ minHeight: "calc(100dvh - 5rem)" }}
+      className="relative flex w-full items-center overflow-hidden border-b border-border/70"
     >
-      {/* Ambient Botanical & Saffron Glows (blends cleanly over the Home grid) */}
-      <div
+      {/* Interactive Cursor-Reactive Brand Spotlight */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 start-[-6%] h-[480px] w-[480px] rounded-full bg-brand-primary/18 blur-[130px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 end-[-4%] h-[460px] w-[460px] rounded-full bg-brand-accent/14 blur-[130px]"
+        style={{ background: spotlightBg }}
+        className="pointer-events-none absolute inset-0 z-0"
       />
 
-      {/* Main Content Grid */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-20 sm:px-6 sm:pt-32 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Copy Column */}
-          <div className="lg:col-span-6 space-y-6">
-            {/* Top Pills */}
+      {/* Main 12-Column Stage */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-0">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Editorial Kinetic Copy Side (6 cols) */}
+          <motion.div
+            style={{ y: copyParallaxY }}
+            className="lg:col-span-6 space-y-6 lg:py-16"
+          >
+            {/* Orbiting Conic Light-Beam Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.05, ease: smoothEase }}
+              transition={{ duration: 0.5, ease: smoothEase }}
               className="flex flex-wrap items-center gap-2.5"
             >
-              <UiBadge variant="solidAccent" className="px-3.5 py-1 text-xs shadow-sm">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>
-                  {locale === "ar" ? "فرع السوق وفرع العطارة" : "Al Souq & Al Atara"}
+              <div className="relative inline-flex overflow-hidden rounded-full p-[1.5px] shadow-sm">
+                <span
+                  aria-hidden="true"
+                  className="animate-beam-spin absolute inset-[-120%] bg-[conic-gradient(from_0deg,transparent_0_230deg,var(--brand-accent)_300deg,var(--brand-primary)_360deg)]"
+                />
+                <span className="relative inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1.5 text-xs font-extrabold text-fg-primary">
+                  <Sparkles className="h-3.5 w-3.5 text-brand-accent" />
+                  <span>سوق أبو بكر • جودة مصرية أصيلة</span>
                 </span>
-              </UiBadge>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border-default bg-surface/80 px-3.5 py-1 text-xs font-bold text-fg-primary backdrop-blur-md">
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border-default bg-surface/85 px-3.5 py-1.5 text-xs font-bold text-fg-secondary backdrop-blur-md">
                 <Banknote className="h-3.5 w-3.5 text-brand-primary" />
-                <span>{t("codHighlight")}</span>
+                <span>الدفع عند الاستلام</span>
               </span>
             </motion.div>
 
-            {/* 2-Line Signature Brand Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.14, ease: smoothEase }}
-              className="text-3xl sm:text-5xl lg:text-[3.45rem] font-extrabold tracking-tight text-fg-primary leading-[1.22]"
-            >
-              {locale === "ar" ? (
-                <>
-                  خيرات{" "}
-                  <span className="relative inline-block text-brand-primary">
-                    السوق
-                    <motion.svg
-                      viewBox="0 0 160 14"
-                      fill="none"
-                      aria-hidden="true"
-                      className="absolute -bottom-1.5 start-0 w-full h-3 text-brand-accent"
-                    >
-                      <motion.path
-                        d="M3 10C42 3 115 2 157 9"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 0.85, delay: 0.45, ease: smoothEase }}
-                      />
-                    </motion.svg>
-                  </span>{" "}
-                  وأصالة
-                  <br className="hidden sm:inline" />{" "}
-                  <span className="text-brand-accent">العطارة</span> في مكان واحد
-                </>
-              ) : (
-                <>
-                  Market{" "}
-                  <span className="relative inline-block text-brand-primary">
-                    Freshness
-                    <motion.svg
-                      viewBox="0 0 180 14"
-                      fill="none"
-                      aria-hidden="true"
-                      className="absolute -bottom-1.5 start-0 w-full h-3 text-brand-accent"
-                    >
-                      <motion.path
-                        d="M3 10C48 3 130 2 177 9"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 0.85, delay: 0.45, ease: smoothEase }}
-                      />
-                    </motion.svg>
-                  </span>{" "}
-                  &amp; Heritage
-                  <br className="hidden sm:inline" />{" "}
-                  <span className="text-brand-accent">Spices</span> in One Place
-                </>
-              )}
-            </motion.h1>
+            {/* Per-Word Masked Kinetic Typography (2 Crisp Lines) */}
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight text-fg-primary leading-[1.2]">
+              <MaskedWord delay={0.08}>خيرات</MaskedWord>{" "}
+              <span className="relative inline-block">
+                <MaskedWord delay={0.18} className="text-brand-primary">
+                  السوق
+                </MaskedWord>
+                <motion.svg
+                  viewBox="0 0 160 14"
+                  fill="none"
+                  aria-hidden="true"
+                  className="absolute -bottom-1 start-0 w-full h-3 text-brand-accent"
+                >
+                  <motion.path
+                    d="M3 10C42 3 115 2 157 9"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.9, delay: 0.55, ease: smoothEase }}
+                  />
+                </motion.svg>
+              </span>{" "}
+              <MaskedWord delay={0.28}>وأصالة</MaskedWord>
+              <br />
+              <MaskedWord delay={0.38} className="text-brand-accent">
+                العطارة
+              </MaskedWord>{" "}
+              <MaskedWord delay={0.46}>في</MaskedWord>{" "}
+              <MaskedWord delay={0.52}>مكان</MaskedWord>{" "}
+              <MaskedWord delay={0.58}>واحد</MaskedWord>
+            </h1>
 
             {/* Subtitle */}
             <motion.p
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22, ease: smoothEase }}
-              className="max-w-xl text-sm sm:text-base lg:text-[1.0625rem] text-fg-secondary leading-relaxed"
+              transition={{ duration: 0.6, delay: 0.48, ease: smoothEase }}
+              className="max-w-lg text-sm sm:text-base lg:text-lg text-fg-secondary leading-relaxed"
             >
-              {t("subtitle")}
+              تشكيلة منتقاة من أجود السلع الغذائية، زيت زيتون سيوة، السمن البلدي، التوابل المطحونة طازجاً، والمكسرات المحمصة — تصلك لباب بيتك.
             </motion.p>
 
-            {/* Primary CTA + Branch Direct Actions */}
+            {/* Magnetic Spring CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.3, ease: smoothEase }}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              transition={{ duration: 0.6, delay: 0.58, ease: smoothEase }}
+              className="flex flex-wrap items-center gap-3.5 pt-1"
             >
-              <Link
-                href="/shop"
-                className={cn(
-                  uiButtonVariants({ variant: "accent", size: "lg" }),
-                  "h-12 rounded-xl px-7 text-sm sm:text-base font-extrabold shadow-lg group/cta"
-                )}
+              <motion.div
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
               >
-                <span>{t("ctaPrimary")}</span>
-                <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-1 rtl:group-hover/cta:-translate-x-1" />
-              </Link>
+                <Link
+                  href="/shop"
+                  className={cn(
+                    uiButtonVariants({ variant: "primary", size: "lg" }),
+                    "h-13 rounded-full px-8 text-sm sm:text-base font-extrabold shadow-md group/cta"
+                  )}
+                >
+                  <span>تسوّق الآن</span>
+                  <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover/cta:-translate-x-1.5" />
+                </Link>
+              </motion.div>
 
-              <Link
-                href="/shop?branch=al-souq"
-                className={cn(
-                  uiButtonVariants({ variant: "outline", size: "lg" }),
-                  "h-12 rounded-xl px-5 bg-surface/80 backdrop-blur-xs"
-                )}
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
               >
-                <Store className="h-4 w-4 text-branch-souq" />
-                <span>{tBranch("al-souq.name")}</span>
-              </Link>
-
-              <Link
-                href="/shop?branch=al-atara"
-                className={cn(
-                  uiButtonVariants({ variant: "outline", size: "lg" }),
-                  "h-12 rounded-xl px-5 bg-surface/80 backdrop-blur-xs"
-                )}
-              >
-                <Sparkles className="h-4 w-4 text-branch-atara" />
-                <span>{tBranch("al-atara.name")}</span>
-              </Link>
+                <Link
+                  href="/categories"
+                  className={cn(
+                    uiButtonVariants({ variant: "outline", size: "lg" }),
+                    "h-13 rounded-full px-7 bg-surface/90 backdrop-blur-xs"
+                  )}
+                >
+                  <LayoutGrid className="h-4 w-4 text-brand-accent" />
+                  <span>تصفح الأقسام</span>
+                </Link>
+              </motion.div>
             </motion.div>
 
-            {/* Refined Minimal Metrics Row */}
+            {/* Quick Category Pills */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.38, ease: smoothEase }}
-              className="grid grid-cols-3 gap-4 border-t border-border/80 pt-6 max-w-lg"
+              transition={{ duration: 0.55, delay: 0.7, ease: smoothEase }}
+              className="flex flex-wrap items-center gap-2 pt-2"
             >
-              <div>
-                <p className="text-xl sm:text-2xl font-extrabold text-brand-primary">
-                  {locale === "ar" ? "٢ فرع" : "2 Branches"}
-                </p>
-                <p className="mt-0.5 text-xs text-fg-muted">
-                  {locale === "ar" ? "السوق والعطارة" : "Al Souq & Al Atara"}
-                </p>
-              </div>
-              <div>
-                <p className="text-xl sm:text-2xl font-extrabold text-brand-accent">100%</p>
-                <p className="mt-0.5 text-xs text-fg-muted">
-                  {locale === "ar" ? "دفع عند الاستلام" : "Cash on Delivery"}
-                </p>
-              </div>
-              <div>
-                <p className="text-xl sm:text-2xl font-extrabold text-fg-primary">
-                  {locale === "ar" ? "طازج" : "Fresh"}
-                </p>
-                <p className="mt-0.5 text-xs text-fg-muted">
-                  {locale === "ar" ? "تعبئة وطحن يومي" : "Daily ground & packed"}
-                </p>
-              </div>
+              {[
+                { label: "الأرز والحبوب", href: "/categories/rice-grains" },
+                { label: "الزيوت والسمن", href: "/categories/oils-essentials" },
+                { label: "التوابل والبهارات", href: "/categories/spices-seasonings" },
+                { label: "المكسرات والتمور", href: "/categories/nuts-dried-fruits" },
+              ].map((chip) => (
+                <Link
+                  key={chip.href}
+                  href={chip.href}
+                  className="rounded-full border border-border bg-surface/85 px-3.5 py-1.5 text-xs font-bold text-fg-secondary transition-all duration-200 hover:border-brand-primary hover:bg-brand-primary-soft hover:text-brand-primary"
+                >
+                  {chip.label}
+                </Link>
+              ))}
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* Single Crisp Sculptural Hero Photograph (Zero Clutter, Zero Hover Zoom) */}
-          <div className="lg:col-span-6 relative">
+          {/* 3-Column Counter-Scrolling 3D Kinetic Photo Wall (12 Real Photos!) */}
+          <div
+            className="lg:col-span-6 relative h-[430px] sm:h-[520px] lg:h-[calc(100dvh-5rem)] lg:max-h-[840px]"
+            style={{ perspective: "1200px" }}
+          >
             <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.18, ease: smoothEase }}
-              className="relative"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.85, delay: 0.15, ease: smoothEase }}
+              style={{
+                rotateX,
+                rotateY,
+                y: wallParallaxY,
+                transformStyle: "preserve-3d",
+              }}
+              className="relative grid h-full w-full grid-cols-3 gap-3 sm:gap-4 overflow-hidden"
             >
-              {/* Subtle soft offset border frame */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-3 rounded-[2.5rem] border border-brand-primary/20 bg-gradient-to-tr from-brand-primary/10 via-transparent to-brand-accent/10"
+              <KineticPhotoColumn items={COLUMN_1} direction="up" duration={28} />
+              <KineticPhotoColumn
+                items={COLUMN_2}
+                direction="down"
+                duration={34}
+                className="-mt-10"
               />
+              <KineticPhotoColumn items={COLUMN_3} direction="up" duration={31} />
 
-              {/* Single Clean Framed Photo */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] border border-border-default bg-surface shadow-2xl">
-                <Image
-                  src="/images/hero/hero-main.jpg"
-                  alt={t("title")}
-                  fill
-                  priority
-                  quality={100}
-                  unoptimized
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-                <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-[2rem]" />
-              </div>
+              {/* Silky Top & Bottom Canvas Edge Fade Masks */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-24 sm:h-32 bg-gradient-to-b from-canvas via-canvas/75 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 sm:h-32 bg-gradient-to-t from-canvas via-canvas/75 to-transparent" />
             </motion.div>
           </div>
         </div>
       </div>
-
-      {/* Subtle Animated Scroll-Down Cue pinned cleanly at bottom */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.6 }}
-        style={{ bottom: "1.5rem" }}
-        className="pointer-events-none absolute inset-x-0 z-10 flex justify-center"
-      >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-1 text-fg-muted"
-        >
-          <span className="text-[11px] font-semibold tracking-wider">
-            {locale === "ar" ? "تصفح المزيد" : "Scroll to explore"}
-          </span>
-          <ChevronDown className="h-4 w-4 text-brand-accent" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 }
