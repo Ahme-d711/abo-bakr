@@ -1,0 +1,89 @@
+/* ==========================================================================
+   ABO BAKR SOUQ — CENTRALIZED DESIGN TOKENS (DARK FOREST HERITAGE THEME)
+   Extracted from official logo: Deep Forest Green & Warm Burnt Orange
+   ========================================================================== */
+
+:root,
+.dark,
+[data-palette="heritage"] {
+  /* Core Surfaces — Sophisticated Deep Forest-Green-Tinted Dark Surfaces */
+  --bg-canvas: #0b1510;
+  --bg-surface: #111f18;
+  --bg-surface-subtle: #162820;
+  --bg-surface-elevated: #192e24;
+  --bg-surface-muted: #1e352a;
+
+  /* Foreground & Typography */
+  --fg-primary: #f2efe7;
+  --fg-secondary: #c5d1c8;
+  --fg-muted: #8ea396;
+  --fg-inverse: #0b1510;
+
+  /* Brand Identity — Extracted from Official Logo */
+  --brand-primary: #279955;
+  --brand-primary-hover: #31b064;
+  --brand-primary-active: #1f8247;
+  --brand-primary-soft: #133322;
+  --brand-primary-fg: #07140d;
+
+  --brand-accent: #f37636;
+  --brand-accent-hover: #ff894d;
+  --brand-accent-soft: #361e12;
+  --brand-accent-fg: #140a04;
+
+  /* Branch Accents */
+  --branch-souq: #2fa65f;
+  --branch-souq-soft: #133322;
+  --branch-atara: #f38246;
+  --branch-atara-soft: #361e12;
+
+  /* Semantic Status */
+  --status-success: #34b36c;
+  --status-success-soft: #123321;
+  --status-warning: #e6a23c;
+  --status-warning-soft: #332610;
+  --status-danger: #e55b54;
+  --status-danger-soft: #381817;
+  --status-info: #4ba3c3;
+  --status-info-soft: #132c36;
+
+  /* Borders & Dividers */
+  --border-subtle: #20362a;
+  --border-default: #2b4537;
+  --border-strong: #3c5c4b;
+  --ring-focus: #279955;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-sm: 0 2px 10px -2px rgb(0 0 0 / 0.35), 0 1px 3px -1px rgb(0 0 0 / 0.25);
+  --shadow-md: 0 10px 28px -6px rgb(0 0 0 / 0.45), 0 3px 8px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 24px 48px -12px rgb(0 0 0 / 0.55), 0 8px 16px -4px rgb(0 0 0 / 0.35);
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* shadcn / Base UI semantic mappings */
+  --background: var(--bg-canvas);
+  --foreground: var(--fg-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--fg-primary);
+  --popover: var(--bg-surface-elevated);
+  --popover-foreground: var(--fg-primary);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-primary-fg);
+  --secondary: var(--bg-surface-subtle);
+  --secondary-foreground: var(--fg-primary);
+  --muted: var(--bg-surface-muted);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--brand-accent);
+  --accent-foreground: var(--brand-accent-fg);
+  --destructive: var(--status-danger);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-subtle);
+  --input: var(--border-default);
+  --ring: var(--ring-focus);
+}

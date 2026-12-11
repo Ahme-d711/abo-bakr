@@ -1,0 +1,56 @@
+# ==========================================================================
+# ABO BAKR SOUQ — MONOREPO .gitignore (Frontend: Next.js | Backend: NestJS)
+# ==========================================================================
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Build & Framework Outputs (Next.js & NestJS)
+.next/
+out/
+build/
+dist/
+coverage/
+.turbo/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & Secrets (never commit credentials or Dexef API keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Database & Prisma Local Artifacts
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs & Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
