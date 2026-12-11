@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/cn";
@@ -15,7 +15,7 @@ export function ThemeSwitcher({
   variant?: "compact" | "segmented";
   className?: string;
 }) {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const t = useTranslations("nav");
   const mounted = React.useSyncExternalStore(
     emptySubscribe,
@@ -23,11 +23,12 @@ export function ThemeSwitcher({
     () => false
   );
 
+  const isDark = mounted && resolvedTheme === "dark";
+
   if (variant === "segmented") {
     const modes = [
       { id: "light", label: t("light"), icon: Sun },
       { id: "dark", label: t("dark"), icon: Moon },
-      { id: "system", label: t("system"), icon: Monitor },
     ] as const;
 
     return (
@@ -40,14 +41,14 @@ export function ThemeSwitcher({
         aria-label={t("theme")}
       >
         {modes.map(({ id, label, icon: Icon }) => {
-          const active = mounted && theme === id;
+          const active = mounted && resolvedTheme === id;
           return (
             <button
               key={id}
               type="button"
               onClick={() => setTheme(id)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
                 active
                   ? "bg-surface text-brand-primary shadow-xs"
                   : "text-fg-secondary hover:text-fg-primary"
@@ -62,40 +63,34 @@ export function ThemeSwitcher({
     );
   }
 
-  const cycleTheme = () => {
+  const toggleTheme = () => {
     if (!mounted) return;
-    if (theme === "light") setTheme("dark");
-    else if (theme === "dark") setTheme("system");
-    else setTheme("light");
+    setTheme(isDark ? "light" : "dark");
   };
 
   const currentLabel = !mounted
     ? t("theme")
-    : theme === "system"
-    ? `${t("theme")}: ${t("system")}`
-    : theme === "dark"
-    ? `${t("theme")}: ${t("dark")}`
-    : `${t("theme")}: ${t("light")}`;
+    : isDark
+    ? `${t("theme")}: ${t("light")}`
+    : `${t("theme")}: ${t("dark")}`;
 
   return (
     <button
       type="button"
-      onClick={cycleTheme}
+      onClick={toggleTheme}
       title={currentLabel}
       aria-label={currentLabel}
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-fg-secondary hover:bg-surface-subtle hover:text-fg-primary transition-colors cursor-pointer",
+        "inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-default bg-surface/80 text-fg-secondary backdrop-blur-md transition-all duration-200 hover:border-brand-primary/60 hover:bg-brand-primary-soft/50 hover:text-brand-primary cursor-pointer",
         className
       )}
     >
       {!mounted ? (
-        <Sun className="h-4 w-4" />
-      ) : theme === "system" ? (
-        <Monitor className="h-4 w-4" />
-      ) : resolvedTheme === "dark" ? (
-        <Moon className="h-4 w-4" />
+        <Moon className="h-[18px] w-[18px]" />
+      ) : isDark ? (
+        <Sun className="h-[18px] w-[18px]" />
       ) : (
-        <Sun className="h-4 w-4" />
+        <Moon className="h-[18px] w-[18px]" />
       )}
     </button>
   );

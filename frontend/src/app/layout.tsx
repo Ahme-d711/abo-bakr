@@ -24,7 +24,8 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`dark ${arabicFont.variable} ${latinFont.variable}`}
+      suppressHydrationWarning
+      className={`${arabicFont.variable} ${latinFont.variable}`}
     >
       <body className="min-h-screen bg-canvas font-sans text-fg-primary antialiased">
         {children}

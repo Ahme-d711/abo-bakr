@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { MotionConfig } from "motion/react";
+import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 import type { BranchCode, OrderItem, Product } from "@/types";
 import { clientStorage } from "@/lib/storage";
@@ -211,11 +212,18 @@ export function AppProviders({
   locale?: "ar" | "en";
 }) {
   return (
-    <MotionConfig reducedMotion="user">
-      <StoreProvider>
-        {children}
-        <Toaster position="bottom-left" dir="rtl" theme="dark" richColors />
-      </StoreProvider>
-    </MotionConfig>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="light"
+      enableSystem={false}
+      disableTransitionOnChange
+    >
+      <MotionConfig reducedMotion="user">
+        <StoreProvider>
+          {children}
+          <Toaster position="bottom-left" dir="rtl" richColors />
+        </StoreProvider>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

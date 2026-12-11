@@ -22,12 +22,20 @@ export function SiteFooter() {
           <div className="space-y-4">
             <Link href="/" aria-label={tBrand("name")} className="inline-flex items-center">
               <Image
+                src={siteConfig.logoLightPath}
+                alt={tBrand("name")}
+                width={250}
+                height={44}
+                unoptimized
+                className="block dark:hidden h-10 sm:h-11 w-auto object-contain"
+              />
+              <Image
                 src={siteConfig.logoDarkPath}
                 alt={tBrand("name")}
-                width={185}
-                height={108}
+                width={250}
+                height={44}
                 unoptimized
-                className="h-16 w-auto object-contain"
+                className="hidden dark:block h-10 sm:h-11 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-fg-secondary leading-relaxed">{t("description")}</p>

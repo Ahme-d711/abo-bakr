@@ -26,6 +26,10 @@ export async function generateMetadata({
       template: `%s | ${t("name")}`,
     },
     description: t("tagline"),
+    icons: {
+      icon: "/brand-icon.png",
+      apple: "/brand-icon.png",
+    },
     openGraph: {
       title: `${t("name")} — ${t("englishName")}`,
       description: t("tagline"),

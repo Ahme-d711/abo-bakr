@@ -1,6 +1,6 @@
 "use client";
 
-import { Banknote, Layers, ShieldAlert } from "lucide-react";
+import { Banknote, Layers, Palette, ShieldAlert } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/types";
 import { siteConfig } from "@/config/site";
@@ -14,6 +14,7 @@ import {
   UiCardTitle,
   UiSeparator,
 } from "@/components/ui";
+import { ThemeSwitcher } from "@/components/shared";
 
 export default function AdminSettingsPage() {
   const locale = useLocale() as Locale;
@@ -22,6 +23,22 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <h2 className="text-xl font-extrabold text-fg-primary">{t("nav.settings")}</h2>
+
+      {/* Appearance */}
+      <UiCard>
+        <UiCardHeader>
+          <UiCardTitle className="flex items-center gap-2">
+            <Palette className="h-5 w-5 text-brand-primary" />
+            <span>المظهر</span>
+          </UiCardTitle>
+          <UiCardDescription>
+            اختر بين الوضع الفاتح والداكن والتلقائي مع حفظ التفضيل تلقائياً.
+          </UiCardDescription>
+        </UiCardHeader>
+        <UiCardContent>
+          <ThemeSwitcher variant="segmented" />
+        </UiCardContent>
+      </UiCard>
 
       {/* Commerce & COD Rules */}
       <UiCard>

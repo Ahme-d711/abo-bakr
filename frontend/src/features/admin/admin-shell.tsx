@@ -21,6 +21,7 @@ import { adminNavItems } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/types";
 import { UiBadge, UiSheet } from "@/components/ui";
+import { ThemeSwitcher } from "@/components/shared";
 import { cn } from "@/lib/utils/cn";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -45,16 +46,24 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   const SidebarContent = (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between gap-3 px-4 py-5 border-b border-border">
+      <div className="flex flex-col gap-2 px-4 py-5 border-b border-border">
+        <Image
+          src={siteConfig.logoLightPath}
+          alt={tBrand("name")}
+          width={185}
+          height={32}
+          unoptimized
+          className="block dark:hidden h-8 w-auto object-contain self-start"
+        />
         <Image
           src={siteConfig.logoDarkPath}
           alt={tBrand("name")}
-          width={135}
-          height={78}
+          width={185}
+          height={32}
           unoptimized
-          className="h-12 w-auto object-contain"
+          className="hidden dark:block h-8 w-auto object-contain self-start"
         />
-        <UiBadge variant="accent" className="text-[10px]">
+        <UiBadge variant="accent" className="w-fit text-[10px]">
           {t("demoBadge")}
         </UiBadge>
       </div>
@@ -121,6 +130,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               {t("title")}
             </h1>
           </div>
+
+          <ThemeSwitcher />
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">

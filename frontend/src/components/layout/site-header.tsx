@@ -10,7 +10,7 @@ import { mainNavItems } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { useStore } from "@/components/providers/app-providers";
 import { UiSheet } from "@/components/ui";
-import { ScrollProgressBar } from "@/components/shared";
+import { ScrollProgressBar, ThemeSwitcher } from "@/components/shared";
 import { CartDrawer } from "./cart-drawer";
 import { cn } from "@/lib/utils/cn";
 
@@ -67,13 +67,22 @@ export function SiteHeader() {
                 className="flex items-center shrink-0 transition-opacity duration-200 hover:opacity-90"
               >
                 <Image
-                  src={siteConfig.logoDarkPath}
+                  src={siteConfig.logoLightPath}
                   alt={tBrand("name")}
-                  width={170}
-                  height={98}
+                  width={230}
+                  height={40}
                   priority
                   unoptimized
-                  className="h-14 sm:h-16 w-auto object-contain"
+                  className="block dark:hidden h-8 sm:h-10 w-auto object-contain"
+                />
+                <Image
+                  src={siteConfig.logoDarkPath}
+                  alt={tBrand("name")}
+                  width={230}
+                  height={40}
+                  priority
+                  unoptimized
+                  className="hidden dark:block h-8 sm:h-10 w-auto object-contain"
                 />
               </Link>
             </div>
@@ -115,8 +124,9 @@ export function SiteHeader() {
               </ul>
             </nav>
 
-            {/* End Actions — Modern Favorites + Refined Glass Cart Button */}
+            {/* End Actions — Theme + Modern Favorites + Refined Glass Cart Button */}
             <div className="flex items-center gap-2 shrink-0">
+              <ThemeSwitcher />
               {/* Favorites Button */}
               <Link
                 href="/favorites"
@@ -184,6 +194,10 @@ export function SiteHeader() {
         side="start"
       >
         <div className="flex flex-col gap-5">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-fg-muted">{t("theme")}</span>
+            <ThemeSwitcher variant="segmented" />
+          </div>
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {mainNavItems.map((item) => {
               const isActive =
