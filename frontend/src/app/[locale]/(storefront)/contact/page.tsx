@@ -203,7 +203,7 @@ export default function ContactPage() {
                         <UiFormField label={t("phone")} htmlFor="c-phone" required>
                           <UiInput
                             id="c-phone"
-                            dir="ltr"
+                            type="tel"
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="010xxxxxxxx"
@@ -215,7 +215,6 @@ export default function ContactPage() {
                         <UiInput
                           id="c-email"
                           type="email"
-                          dir="ltr"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="name@example.com"

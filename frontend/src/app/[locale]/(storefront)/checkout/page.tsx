@@ -264,7 +264,6 @@ export default function CheckoutPage() {
                 <UiInput
                   id="phone"
                   type="tel"
-                  dir="ltr"
                   placeholder={t("phonePlaceholder")}
                   hasError={Boolean(errors.phone)}
                   {...register("phone")}
@@ -279,7 +278,6 @@ export default function CheckoutPage() {
                 <UiInput
                   id="secondaryPhone"
                   type="tel"
-                  dir="ltr"
                   placeholder={t("secondaryPhonePlaceholder")}
                   {...register("secondaryPhone")}
                 />
