@@ -3,6 +3,7 @@ export * from "./ui-input";
 export * from "./ui-textarea";
 export * from "./ui-label";
 export * from "./ui-select";
+export * from "./ui-dropdown-select";
 export * from "./ui-checkbox";
 export * from "./ui-badge";
 export * from "./ui-card";

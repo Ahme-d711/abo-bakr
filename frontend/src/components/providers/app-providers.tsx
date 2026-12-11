@@ -10,6 +10,13 @@ import { siteConfig } from "@/config/site";
 
 export type SelectedBranch = BranchCode | "all";
 
+export interface CustomWeightSelection {
+  grams: number;
+  price: number;
+  unitAr: string;
+  unitEn: string;
+}
+
 interface StoreContextValue {
   isHydrated: boolean;
   selectedBranch: SelectedBranch;
@@ -19,7 +26,11 @@ interface StoreContextValue {
   cartSubtotal: number;
   deliveryFee: number;
   cartTotal: number;
-  addToCart: (product: Product, quantity?: number) => void;
+  addToCart: (
+    product: Product,
+    quantity?: number,
+    customWeight?: CustomWeightSelection
+  ) => void;
   updateCartQuantity: (productId: string, quantity: number) => void;
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
@@ -60,37 +71,47 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     clientStorage.set(BRANCH_KEY, branch);
   }, []);
 
-  const addToCart = React.useCallback((product: Product, quantity = 1) => {
-    setCart((prev) => {
-      const existing = prev.find((item) => item.productId === product.id);
-      let next: OrderItem[];
-      if (existing) {
-        next = prev.map((item) =>
-          item.productId === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        );
-      } else {
-        next = [
-          ...prev,
-          {
-            productId: product.id,
-            sku: product.sku,
-            slug: product.slug,
-            nameAr: product.nameAr,
-            nameEn: product.nameEn,
-            unitAr: product.unitAr,
-            unitEn: product.unitEn,
-            image: product.image,
-            price: product.price,
-            quantity,
-          },
-        ];
-      }
-      clientStorage.set(CART_KEY, next);
-      return next;
-    });
-  }, []);
+  const addToCart = React.useCallback(
+    (product: Product, quantity = 1, customWeight?: CustomWeightSelection) => {
+      const lineId = customWeight
+        ? `${product.id}__${customWeight.grams}g`
+        : product.id;
+      const linePrice = customWeight ? customWeight.price : product.price;
+      const lineUnitAr = customWeight ? customWeight.unitAr : product.unitAr;
+      const lineUnitEn = customWeight ? customWeight.unitEn : product.unitEn;
+
+      setCart((prev) => {
+        const existing = prev.find((item) => item.productId === lineId);
+        let next: OrderItem[];
+        if (existing) {
+          next = prev.map((item) =>
+            item.productId === lineId
+              ? { ...item, quantity: item.quantity + quantity }
+              : item
+          );
+        } else {
+          next = [
+            ...prev,
+            {
+              productId: lineId,
+              sku: product.sku,
+              slug: product.slug,
+              nameAr: product.nameAr,
+              nameEn: product.nameEn,
+              unitAr: lineUnitAr,
+              unitEn: lineUnitEn,
+              image: product.image,
+              price: linePrice,
+              quantity,
+            },
+          ];
+        }
+        clientStorage.set(CART_KEY, next);
+        return next;
+      });
+    },
+    []
+  );
 
   const updateCartQuantity = React.useCallback((productId: string, quantity: number) => {
     setCart((prev) => {

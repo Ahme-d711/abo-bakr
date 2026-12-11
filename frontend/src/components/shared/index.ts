@@ -17,3 +17,4 @@ export * from "./order-status-badge";
 export * from "./cart-summary";
 export * from "./motion-primitives";
 export * from "./home-grid-background";
+export * from "./page-hero-badge";

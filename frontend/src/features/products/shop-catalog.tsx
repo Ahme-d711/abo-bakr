@@ -9,9 +9,9 @@ import { useStore } from "@/components/providers/app-providers";
 import {
   UiBadge,
   UiButton,
+  UiDropdownSelect,
   UiEmptyState,
   UiInput,
-  UiSelect,
   UiSheet,
 } from "@/components/ui";
 import { ProductGrid, SearchBar } from "@/components/shared";
@@ -366,18 +366,19 @@ export function ShopCatalog({
             <span className="text-xs font-medium text-fg-muted whitespace-nowrap">
               {t("resultsCount", { count: filteredProducts.length })}
             </span>
-            <UiSelect
+            <UiDropdownSelect
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              aria-label={t("sortBy")}
-              className="w-44"
-            >
-              <option value="featured">{t("sortFeatured")}</option>
-              <option value="bestseller">{t("sortBestseller")}</option>
-              <option value="price_asc">{t("sortPriceAsc")}</option>
-              <option value="price_desc">{t("sortPriceDesc")}</option>
-              <option value="newest">{t("sortNewest")}</option>
-            </UiSelect>
+              onValueChange={setSortBy}
+              ariaLabel={t("sortBy")}
+              className="w-48"
+              options={[
+                { value: "featured", label: t("sortFeatured") },
+                { value: "bestseller", label: t("sortBestseller") },
+                { value: "price_asc", label: t("sortPriceAsc") },
+                { value: "price_desc", label: t("sortPriceDesc") },
+                { value: "newest", label: t("sortNewest") },
+              ]}
+            />
           </div>
         </div>
 

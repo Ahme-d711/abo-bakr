@@ -59,14 +59,6 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/admin"
-                  className="hover:text-brand-primary transition-colors font-medium"
-                >
-                  {tNav("admin")}
-                </Link>
-              </li>
             </ul>
           </div>
 

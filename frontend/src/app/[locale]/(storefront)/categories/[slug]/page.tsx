@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/types";
 import { catalogService } from "@/services";
-import { Breadcrumbs } from "@/components/shared";
+import { LayoutGrid } from "lucide-react";
+import { Breadcrumbs, HomeGridBackground, PageHeroBadge } from "@/components/shared";
 import { ShopCatalog } from "@/features/products/shop-catalog";
 import { UiSkeleton } from "@/components/ui";
 
@@ -32,15 +33,23 @@ export default async function CategoryDetailPage({
   const description = locale === "ar" ? category.descriptionAr : category.descriptionEn;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <Breadcrumbs
-        locale={locale}
-        items={[
-          { label: tNav("home"), href: "/" },
-          { label: tNav("categories"), href: "/categories" },
-          { label: name },
-        ]}
-      />
+    <div className="relative bg-canvas">
+      <HomeGridBackground />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { label: tNav("home"), href: "/" },
+            { label: tNav("categories"), href: "/categories" },
+            { label: name },
+          ]}
+        />
+
+        <PageHeroBadge
+          icon={<LayoutGrid className="h-3.5 w-3.5 text-brand-accent" />}
+          label={`قسم ${name}`}
+          className="mb-4"
+        />
 
       {/* Category Hero Header */}
       <div className="mb-10 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-border bg-surface p-6 sm:p-8 lg:grid-cols-12">
@@ -68,6 +77,7 @@ export default async function CategoryDetailPage({
           lockedCategorySlug={category.slug}
         />
       </Suspense>
+      </div>
     </div>
   );
 }

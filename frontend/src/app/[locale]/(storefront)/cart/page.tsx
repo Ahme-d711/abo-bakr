@@ -13,7 +13,13 @@ import {
   UiEmptyState,
   uiButtonVariants,
 } from "@/components/ui";
-import { Breadcrumbs, CartSummary, QuantitySelector } from "@/components/shared";
+import {
+  Breadcrumbs,
+  CartSummary,
+  HomeGridBackground,
+  PageHeroBadge,
+  QuantitySelector,
+} from "@/components/shared";
 import { cn } from "@/lib/utils/cn";
 
 export default function CartPage() {
@@ -35,16 +41,24 @@ export default function CartPage() {
   } = useStore();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <Breadcrumbs
-        locale={locale}
-        items={[
-          { label: tNav("home"), href: "/" },
-          { label: t("title") },
-        ]}
-      />
+    <div className="relative bg-canvas">
+      <HomeGridBackground />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { label: tNav("home"), href: "/" },
+            { label: t("title") },
+          ]}
+        />
 
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <PageHeroBadge
+          icon={<ShoppingBag className="h-3.5 w-3.5 text-brand-accent" />}
+          label="الدفع نقداً عند الاستلام"
+          className="mb-4"
+        />
+
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-fg-primary">
             {t("title")}
@@ -169,6 +183,7 @@ export default function CartPage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
