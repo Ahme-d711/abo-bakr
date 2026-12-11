@@ -30,23 +30,17 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const ArrowIcon = locale === "ar" ? ArrowLeft : ArrowRight;
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, ease: smoothEase }}
-      className={cn(
-        "flex flex-col gap-3",
-        align === "center"
-          ? "items-center text-center"
-          : "sm:flex-row sm:items-end sm:justify-between",
-        className
-      )}
-    >
-      <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
+  if (align === "center") {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5, ease: smoothEase }}
+        className={cn("mx-auto flex max-w-2xl flex-col items-center text-center gap-2", className)}
+      >
         {eyebrow && (
-          <p className="mb-1.5 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-accent">
+          <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-accent">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-accent" />
             <span>{eyebrow}</span>
           </p>
@@ -55,20 +49,52 @@ export function SectionHeader({
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-2 text-sm sm:text-base text-fg-secondary leading-relaxed">
+          <p className="text-sm sm:text-base text-fg-secondary leading-relaxed">
             {subtitle}
           </p>
         )}
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, ease: smoothEase }}
+      className={cn("flex flex-col gap-2", className)}
+    >
+      {eyebrow && (
+        <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-accent">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-accent" />
+          <span>{eyebrow}</span>
+        </p>
+      )}
+
+      {/* Title & Action Link cleanly paired on the same row on Mobile & Desktop */}
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-fg-primary">
+          {title}
+        </h2>
+
+        {actionLabel && actionHref && (
+          <Link
+            href={actionHref}
+            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-border-default bg-surface/90 ps-3.5 pe-1.5 py-1.5 text-xs sm:text-sm font-bold text-fg-primary shadow-xs backdrop-blur-sm transition-all duration-200 hover:border-brand-primary hover:bg-brand-primary-soft hover:text-brand-primary"
+          >
+            <span className="whitespace-nowrap">{actionLabel}</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-primary-soft text-brand-primary transition-all duration-200 group-hover:bg-brand-primary group-hover:text-brand-primary-fg">
+              <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 ltr:group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        )}
       </div>
 
-      {actionLabel && actionHref && (
-        <Link
-          href={actionHref}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs sm:text-sm font-bold text-brand-primary shadow-xs transition-all hover:border-brand-primary hover:bg-brand-primary-soft shrink-0 group"
-        >
-          <span>{actionLabel}</span>
-          <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-        </Link>
+      {subtitle && (
+        <p className="max-w-2xl text-xs sm:text-base text-fg-secondary leading-relaxed">
+          {subtitle}
+        </p>
       )}
     </motion.div>
   );

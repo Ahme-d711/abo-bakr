@@ -68,7 +68,12 @@ export default async function HomePage({
         >
           {categories.map((category) => (
             <StaggerItem key={category.id} className="h-full">
-              <CategoryCard category={category} locale={locale} />
+              <CategoryCard
+                category={category}
+                locale={locale}
+                hideDescriptionOnMobile
+                className="min-h-[185px] sm:min-h-[240px]"
+              />
             </StaggerItem>
           ))}
         </StaggerGrid>

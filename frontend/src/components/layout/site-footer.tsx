@@ -17,9 +17,9 @@ export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-border bg-surface">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-10">
           {/* Brand column */}
-          <div className="space-y-4">
+          <div className="col-span-2 space-y-4 lg:col-span-1">
             <Link href="/" aria-label={tBrand("name")} className="inline-flex items-center">
               <Image
                 src={siteConfig.logoLightPath}
@@ -88,9 +88,9 @@ export function SiteFooter() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="text-sm font-bold text-fg-primary mb-4">{t("contactTitle")}</h3>
-            <ul className="space-y-3 text-sm text-fg-secondary">
+            <ul className="grid grid-cols-1 gap-3 text-sm text-fg-secondary sm:grid-cols-2 lg:grid-cols-1">
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-brand-primary shrink-0" />
                 <span dir="ltr">{siteConfig.contact.phone}</span>

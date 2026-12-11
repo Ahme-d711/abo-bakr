@@ -9,10 +9,16 @@ import { cn } from "@/lib/utils/cn";
 export interface CategoryCardProps {
   category: Category;
   locale: Locale;
+  hideDescriptionOnMobile?: boolean;
   className?: string;
 }
 
-export function CategoryCard({ category, locale, className }: CategoryCardProps) {
+export function CategoryCard({
+  category,
+  locale,
+  hideDescriptionOnMobile = false,
+  className,
+}: CategoryCardProps) {
   const name = locale === "ar" ? category.nameAr : category.nameEn;
   const desc = locale === "ar" ? category.descriptionAr : category.descriptionEn;
   const ArrowIcon = locale === "ar" ? ArrowLeft : ArrowRight;
@@ -53,7 +59,12 @@ export function CategoryCard({ category, locale, className }: CategoryCardProps)
         <h3 className="text-base sm:text-lg font-extrabold leading-snug text-white">
           {name}
         </h3>
-        <p className="mt-1 line-clamp-2 text-xs text-white/80 leading-relaxed">
+        <p
+          className={cn(
+            "mt-1 line-clamp-2 text-xs text-white/80 leading-relaxed",
+            hideDescriptionOnMobile && "hidden sm:block"
+          )}
+        >
           {desc}
         </p>
         <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand-accent transition-all duration-300 group-hover:gap-3">

@@ -227,9 +227,28 @@ export function HeroSection() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ minHeight: "calc(100dvh - 5rem)" }}
-      className="relative flex w-full items-center overflow-hidden border-b border-border/70"
+      className="relative flex min-h-[460px] sm:min-h-[520px] lg:min-h-[calc(100dvh-5rem)] w-full items-center overflow-hidden border-b border-border/70"
     >
+      {/* Mobile-Only Full-Bleed Kinetic Photo Wall Background behind Text */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden lg:hidden"
+      >
+        <div className="grid h-full w-full grid-cols-3 gap-2.5 px-2.5 opacity-60">
+          <KineticPhotoColumn items={COLUMN_1} direction="up" duration={28} />
+          <KineticPhotoColumn
+            items={COLUMN_2}
+            direction="down"
+            duration={34}
+            className="-mt-8"
+          />
+          <KineticPhotoColumn items={COLUMN_3} direction="up" duration={31} />
+        </div>
+        {/* Soft readable veil in both Light & Dark modes */}
+        <div className="absolute inset-0 bg-canvas/78 dark:bg-canvas/76 backdrop-blur-[1.5px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-canvas/85 via-canvas/45 to-canvas/90" />
+      </div>
+
       {/* Interactive Cursor-Reactive Brand Spotlight */}
       <motion.div
         aria-hidden="true"
@@ -238,7 +257,7 @@ export function HeroSection() {
       />
 
       {/* Main 12-Column Stage */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-0 lg:h-[calc(100dvh-5rem)]">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-0 lg:h-[calc(100dvh-5rem)]">
         <div className="grid h-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Editorial Kinetic Copy Side (6 cols) */}
           <motion.div
@@ -355,12 +374,12 @@ export function HeroSection() {
               </motion.div>
             </motion.div>
 
-            {/* Quick Category Pills */}
+            {/* Quick Category Pills — Always 4 Side-by-Side */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.7, ease: smoothEase }}
-              className="flex flex-wrap items-center gap-2 pt-2"
+              className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-nowrap sm:items-center sm:gap-2 pt-2"
             >
               {[
                 { label: "الأرز والحبوب", href: "/categories/rice-grains" },
@@ -371,7 +390,7 @@ export function HeroSection() {
                 <Link
                   key={chip.href}
                   href={chip.href}
-                  className="rounded-full border border-border bg-surface/85 px-3.5 py-1.5 text-xs font-bold text-fg-secondary transition-all duration-200 hover:border-brand-primary hover:bg-brand-primary-soft hover:text-brand-primary"
+                  className="inline-flex items-center justify-center truncate rounded-full border border-border bg-surface/85 px-2 py-1.5 text-[10px] sm:px-3.5 sm:text-xs font-bold text-fg-secondary transition-all duration-200 hover:border-brand-primary hover:bg-brand-primary-soft hover:text-brand-primary"
                 >
                   {chip.label}
                 </Link>
@@ -379,9 +398,9 @@ export function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* 3-Column Counter-Scrolling 3D Kinetic Photo Wall — Flush Edge-to-Edge Top to Bottom */}
+          {/* 3-Column Counter-Scrolling 3D Kinetic Photo Wall — Desktop Side-by-Side */}
           <div
-            className="lg:col-span-6 relative h-[440px] sm:h-[520px] lg:h-full lg:self-stretch overflow-hidden"
+            className="hidden lg:block lg:col-span-6 relative lg:h-full lg:self-stretch overflow-hidden"
             style={{ perspective: "1200px" }}
           >
             <motion.div

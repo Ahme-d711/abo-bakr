@@ -284,15 +284,20 @@ export function ProductDetailView({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: smoothEase }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+              className="flex flex-row items-center gap-3"
             >
-              <QuantitySelector value={quantity} onChange={setQuantity} size="md" />
+              <QuantitySelector
+                value={quantity}
+                onChange={setQuantity}
+                size="md"
+                className="h-12 shrink-0 rounded-full"
+              />
               <AddToCartButton
                 product={product}
                 quantity={quantity}
                 openDrawerOnAdd
                 size="lg"
-                className="flex-1 rounded-full"
+                className="h-12 min-h-[48px] flex-1 rounded-full"
               />
             </motion.div>
           ) : (

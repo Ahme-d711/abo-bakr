@@ -32,29 +32,29 @@ export function CustomerCareSection() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+          <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:items-center sm:gap-3 shrink-0">
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
               <Link
                 href="/contact"
                 className={cn(
                   uiButtonVariants({ variant: "primary", size: "lg" }),
-                  "rounded-xl"
+                  "w-full rounded-xl px-3 sm:px-6 text-xs sm:text-sm"
                 )}
               >
-                <PhoneCall className="h-4 w-4" />
-                <span>{t("serviceCall")}</span>
+                <PhoneCall className="h-4 w-4 shrink-0" />
+                <span className="truncate">{t("serviceCall")}</span>
               </Link>
             </motion.div>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
               <Link
                 href="/track-order"
                 className={cn(
                   uiButtonVariants({ variant: "outline", size: "lg" }),
-                  "rounded-xl bg-surface"
+                  "w-full rounded-xl bg-surface px-3 sm:px-6 text-xs sm:text-sm"
                 )}
               >
-                <PackageSearch className="h-4 w-4" />
-                <span>{t("serviceTrack")}</span>
+                <PackageSearch className="h-4 w-4 shrink-0" />
+                <span className="truncate">{t("serviceTrack")}</span>
               </Link>
             </motion.div>
           </div>
