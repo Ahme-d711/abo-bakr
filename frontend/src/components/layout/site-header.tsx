@@ -25,8 +25,13 @@ export function SiteHeader() {
     <>
       <ScrollProgressBar />
 
-      {/* Single-Row Sticky Header with Frosted Surface */}
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-surface/95 backdrop-blur-lg shadow-xs">
+      {/* Single-Row Sticky Header — Seamless Warm Frosted Canvas Surface */}
+      <header className="sticky top-0 z-40 bg-canvas/85 backdrop-blur-xl transition-colors duration-300">
+        {/* Subtle bottom botanical gradient hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-primary/30 to-transparent"
+        />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 sm:h-20 items-center justify-between gap-3 lg:gap-6">
             {/* Mobile Menu + Official Logo */}

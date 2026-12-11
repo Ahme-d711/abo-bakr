@@ -64,8 +64,8 @@ const COLUMN_2: GalleryCardItem[] = [
     aspect: "square",
   },
   {
-    image: "/images/products/premium-medjool-dates.jpg",
-    label: "تمر مجدول فاخر",
+    image: "/images/promotions/ramadan-seasonal-box.jpg",
+    label: "تمور ومختارات الموسم",
     href: "/products/royal-medjool-dates-box",
     aspect: "square",
   },
@@ -91,9 +91,9 @@ const COLUMN_3: GalleryCardItem[] = [
     aspect: "tall",
   },
   {
-    image: "/images/products/pistachios-roasted.jpg",
-    label: "فستق محمص فاخر",
-    href: "/products/roasted-premium-pistachios",
+    image: "/images/categories/nuts-dried-fruits.jpg",
+    label: "مكسرات فاخرة محمصة",
+    href: "/categories/nuts-dried-fruits",
     aspect: "square",
   },
   {
@@ -238,8 +238,8 @@ export function HeroSection() {
       />
 
       {/* Main 12-Column Stage */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-0">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-0 lg:h-[calc(100dvh-5rem)]">
+        <div className="grid h-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Editorial Kinetic Copy Side (6 cols) */}
           <motion.div
             style={{ y: copyParallaxY }}
@@ -379,22 +379,22 @@ export function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* 3-Column Counter-Scrolling 3D Kinetic Photo Wall (12 Real Photos!) */}
+          {/* 3-Column Counter-Scrolling 3D Kinetic Photo Wall — Flush Edge-to-Edge Top to Bottom */}
           <div
-            className="lg:col-span-6 relative h-[430px] sm:h-[520px] lg:h-[calc(100dvh-5rem)] lg:max-h-[840px]"
+            className="lg:col-span-6 relative h-[440px] sm:h-[520px] lg:h-full lg:self-stretch overflow-hidden"
             style={{ perspective: "1200px" }}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.85, delay: 0.15, ease: smoothEase }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.75, delay: 0.15, ease: smoothEase }}
               style={{
                 rotateX,
                 rotateY,
                 y: wallParallaxY,
                 transformStyle: "preserve-3d",
               }}
-              className="relative grid h-full w-full grid-cols-3 gap-3 sm:gap-4 overflow-hidden"
+              className="relative grid h-full w-full grid-cols-3 gap-3 sm:gap-4"
             >
               <KineticPhotoColumn items={COLUMN_1} direction="up" duration={28} />
               <KineticPhotoColumn
@@ -404,11 +404,11 @@ export function HeroSection() {
                 className="-mt-10"
               />
               <KineticPhotoColumn items={COLUMN_3} direction="up" duration={31} />
-
-              {/* Silky Top & Bottom Canvas Edge Fade Masks */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-24 sm:h-32 bg-gradient-to-b from-canvas via-canvas/75 to-transparent" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 sm:h-32 bg-gradient-to-t from-canvas via-canvas/75 to-transparent" />
             </motion.div>
+
+            {/* Very subtle thin edge fade at top & bottom */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-10 bg-gradient-to-b from-canvas/80 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-canvas/80 to-transparent" />
           </div>
         </div>
       </div>

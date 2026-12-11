@@ -5,51 +5,51 @@
 
 :root,
 [data-palette="heritage"] {
-  /* Core Surfaces — Crisp Warm Alabaster & Elevated White (Light Mode) */
-  --bg-canvas: #f7f4ee;
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #eee9de;
-  --bg-surface-elevated: #ffffff;
-  --bg-surface-muted: #e3dcd0;
+  /* Core Surfaces — Calm Eye-Friendly Soft Linen & Warm Stone (Low-Glare Light Mode) */
+  --bg-canvas: #e7e4dc;
+  --bg-surface: #f1eee7;
+  --bg-surface-subtle: #dcd8ce;
+  --bg-surface-elevated: #f5f2eb;
+  --bg-surface-muted: #d2cdc1;
 
   /* Foreground & Typography — Deep Botanical Charcoal Ink */
-  --fg-primary: #0f2117;
-  --fg-secondary: #3c5044;
-  --fg-muted: #687a6f;
-  --fg-inverse: #f7f4ee;
+  --fg-primary: #14241b;
+  --fg-secondary: #3c4e43;
+  --fg-muted: #627268;
+  --fg-inverse: #f1eee7;
 
   /* Brand Identity — Extracted from Official Logo */
   --brand-primary: #0a5429;
   --brand-primary-hover: #07401f;
   --brand-primary-active: #053118;
-  --brand-primary-soft: #e4f2e9;
-  --brand-primary-fg: #ffffff;
+  --brand-primary-soft: #d6e6dc;
+  --brand-primary-fg: #f5f2eb;
 
-  --brand-accent: #ea5c14;
-  --brand-accent-hover: #d24e0c;
-  --brand-accent-soft: #fdeee5;
+  --brand-accent: #d95512;
+  --brand-accent-hover: #bf480c;
+  --brand-accent-soft: #f0ddd1;
   --brand-accent-fg: #ffffff;
 
   /* Branch Accents */
   --branch-souq: #0a5429;
-  --branch-souq-soft: #e4f2e9;
-  --branch-atara: #c44c12;
-  --branch-atara-soft: #fdeee5;
+  --branch-souq-soft: #d6e6dc;
+  --branch-atara: #ba4810;
+  --branch-atara-soft: #f0ddd1;
 
   /* Semantic Status */
   --status-success: #147344;
-  --status-success-soft: #e5f5ec;
-  --status-warning: #c47612;
-  --status-warning-soft: #fbf0db;
-  --status-danger: #c4322b;
-  --status-danger-soft: #fce8e6;
-  --status-info: #1b6b87;
-  --status-info-soft: #e5f3f7;
+  --status-success-soft: #d6eadf;
+  --status-warning: #b56c10;
+  --status-warning-soft: #ede1c8;
+  --status-danger: #bd312a;
+  --status-danger-soft: #f0d7d5;
+  --status-info: #1b6680;
+  --status-info-soft: #d6e7ed;
 
   /* Borders & Dividers */
-  --border-subtle: #e5dfd3;
-  --border-default: #d6cec0;
-  --border-strong: #bbb19e;
+  --border-subtle: #d3cec2;
+  --border-default: #c2bcb0;
+  --border-strong: #a69f91;
   --ring-focus: #0a5429;
 
   /* Velvety Architectural Shadows */
