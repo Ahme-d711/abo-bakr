@@ -190,7 +190,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="relative bg-canvas">
+    <div className="relative bg-canvas overflow-x-clip">
       <HomeGridBackground />
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Breadcrumbs
@@ -219,33 +219,41 @@ export default function CheckoutPage() {
           </div>
 
           {/* 3-Step Flow Stepper */}
-          <div className="flex items-center gap-2 sm:gap-3 rounded-2xl border border-border bg-surface/90 p-2.5 shadow-xs backdrop-blur-sm self-start lg:self-auto">
+          <div className="w-full lg:w-auto flex items-center justify-between sm:justify-start gap-1.5 sm:gap-3 rounded-2xl border border-border bg-surface/90 px-3 py-2.5 sm:p-2.5 shadow-xs backdrop-blur-sm">
             {steps.map((step, idx) => (
-              <div key={step.num} className="flex items-center gap-2">
-                <span
-                  className={cn(
-                    "flex h-7 w-7 items-center justify-center rounded-full text-xs font-extrabold",
-                    step.done
-                      ? "bg-status-success text-white"
-                      : step.active
-                      ? "bg-brand-primary text-brand-primary-fg shadow-xs"
-                      : "bg-surface-muted text-fg-muted"
-                  )}
-                >
-                  {step.done ? <Check className="h-3.5 w-3.5" /> : step.num}
-                </span>
-                <span
-                  className={cn(
-                    "text-xs font-bold whitespace-nowrap",
-                    step.active || step.done ? "text-fg-primary" : "text-fg-muted"
-                  )}
-                >
-                  {step.label}
-                </span>
+              <div
+                key={step.num}
+                className={cn(
+                  "flex items-center gap-1.5 sm:gap-2",
+                  idx < steps.length - 1 && "flex-1 sm:flex-none"
+                )}
+              >
+                <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2 shrink-0">
+                  <span
+                    className={cn(
+                      "flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full text-[11px] sm:text-xs font-extrabold",
+                      step.done
+                        ? "bg-status-success text-white"
+                        : step.active
+                        ? "bg-brand-primary text-brand-primary-fg shadow-xs"
+                        : "bg-surface-muted text-fg-muted"
+                    )}
+                  >
+                    {step.done ? <Check className="h-3.5 w-3.5" /> : step.num}
+                  </span>
+                  <span
+                    className={cn(
+                      "text-[11px] sm:text-xs font-bold whitespace-nowrap",
+                      step.active || step.done ? "text-fg-primary" : "text-fg-muted"
+                    )}
+                  >
+                    {step.label}
+                  </span>
+                </div>
                 {idx < steps.length - 1 && (
                   <span
                     className={cn(
-                      "h-px w-4 sm:w-6",
+                      "h-px flex-1 min-w-3 sm:w-6 sm:flex-none",
                       step.done ? "bg-status-success/60" : "bg-border-default"
                     )}
                   />
